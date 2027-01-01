@@ -36,7 +36,10 @@ class FavouritesFragment : ListFragment<ItemFavoriteBinding>() {
                     favourite = true
                 )
             )
-        findNavController().navigate(animeScreen)
+        val navController = findNavController()
+        if (navController.currentDestination?.getAction(animeScreen.actionId) != null) {
+            navController.navigate(animeScreen)
+        }
     }
 
     override val layoutId: Int
@@ -48,15 +51,6 @@ class FavouritesFragment : ListFragment<ItemFavoriteBinding>() {
         { itemFavoriteBinding: ItemFavoriteBinding, iTileData: ITileData ->
             if (iTileData is AnimeFavorite) {
                 itemFavoriteBinding.fav = iTileData
-                itemFavoriteBinding.root.setOnClick {
-                    val actionFavouritesFragmentToAnimeActivity =
-                        FavouritesFragmentDirections.actionFavouritesFragmentToAnimeActivity(
-                            AnimeEntity(
-                                animeSlug = iTileData.animeSlug,
-                            )
-                        )
-                    findNavController().navigate(actionFavouritesFragmentToAnimeActivity)
-                }
                 itemFavoriteBinding.favorite.setOnClick {
                     viewModel.removeFavourite(iTileData.animeSlug)
                 }
